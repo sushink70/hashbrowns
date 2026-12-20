@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hashbrowns</title>
+  <script src="boot.js"></script>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-fill" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 0V4a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+</svg>
+
+<div id="app">
+  <nav class="rail" role="tablist" aria-orientation="vertical" aria-label="Sections">
+    <img class="rail-logo" src="icons/icon48.png" alt="Hashbrowns" width="34" height="34">
+    <button role="tab" data-tab="generate" aria-selected="true"><svg class="ic"><use href="#i-key"/></svg><span>Generate</span></button>
+    <button role="tab" data-tab="check" aria-selected="false"><svg class="ic"><use href="#i-shield"/></svg><span>Check</span></button>
+    <button role="tab" data-tab="history" aria-selected="false"><svg class="ic"><use href="#i-clock"/></svg><span>History</span></button>
+    <button role="tab" data-tab="settings" aria-selected="false"><svg class="ic"><use href="#i-sliders"/></svg><span>Settings</span></button>
+  </nav>
+
+  <div id="views">
+
+    <!-- ============ GENERATE ============ -->
+    <section class="view" id="v-generate" data-view="generate" aria-label="Generate">
+      <div class="scroll">
+        <div class="cols lead">
+          <div class="col">
+            <div class="ctx">
+              <span class="brand" id="brand">Hashbrowns</span>
+              <span class="site-chip" id="siteChip" hidden><svg class="ic sm"><use href="#i-globe"/></svg><span id="siteName"></span></span>
+              <span class="spacer"></span>
+              <button class="icon-btn" id="btnMask" aria-label="Hide password" aria-pressed="false" title="Hide or show the password"><svg class="ic"><use id="maskUse" href="#i-eye"/></svg></button>
+            </div>
+
+            <div class="hero" id="hero" data-level="3">
+              <div class="hero-head">
+                <span class="eyebrow" id="lenLabel">20 characters</span>
+                <span class="pill"><i></i><span id="strengthText">Strong</span></span>
+              </div>
+              <div id="output" class="output" role="textbox" aria-readonly="true" aria-live="polite" aria-label="Generated password" tabindex="0"></div>
+              <div class="meter"><div id="meterBar"></div></div>
+              <div class="hero-foot"><span id="bitsText"></span><span id="crackText"></span></div>
+              <div class="hero-actions">
+                <button id="btnCopy" class="btn primary"><svg class="ic"><use id="copyUse" href="#i-copy"/></svg><span id="copyLabel">Copy</span></button>
+                <button id="btnRegen" class="btn icon" aria-label="Generate a new password" title="New password (R)"><svg class="ic"><use href="#i-refresh"/></svg></button>
+                <button id="btnFill" class="btn icon" aria-label="Fill into the page" title="Fill the field you last clicked"><svg class="ic"><use href="#i-fill"/></svg></button>
+                <button id="btnSpell" class="btn icon" aria-label="Spell it out" title="Spell it out (phonetic)"><svg class="ic"><use href="#i-type"/></svg></button>
+              </div>
+              <div class="bulk-actions" id="bulkActions" hidden>
+                <button class="text-btn" id="btnTxt"><svg class="ic sm"><use href="#i-download"/></svg>Save .txt</button>
+                <button class="text-btn" id="btnCsv"><svg class="ic sm"><use href="#i-download"/></svg>Save .csv</button>
+              </div>
+            </div>
+
+            <div class="chips" id="presets" role="group" aria-label="Presets"></div>
+
+            <div class="group">
+              <div class="row"><span class="lbl">Passwords at once</span><div class="stepper" data-step="bulk" data-min="1" data-max="20"><button data-d="-1" aria-label="Fewer">−</button><span class="sv"></span><button data-d="1" aria-label="More">+</button></div></div>
+              <button class="row nav" id="btnSaveAs"><span class="lbl">Save settings as preset</span><svg class="ic chev"><use href="#i-plus"/></svg></button>
+            </div>
+            <p class="footnote center">Generated on this device with your browser's secure random number generator.</p>
+          </div>
+
+          <div class="col">
+            <div class="seg" data-choice data-k="mode" style="--n:4" role="tablist" aria-label="Password type">
+              <span class="thumb"></span>
+              <button role="tab" data-v="random">Random</button>
+              <button role="tab" data-v="pass">Passphrase</button>
+              <button role="tab" data-v="easy">Easy to say</button>
+              <button role="tab" data-v="pin">PIN</button>
+            </div>
+
+            <!-- Random -->
+            <div class="panel" data-panel="random">
+              <div class="group">
+                <div class="row stack">
+                  <div class="row-line"><span class="lbl">Length</span><input class="num" type="number" inputmode="numeric" data-k="random.length" min="4" max="256" aria-label="Length"></div>
+                  <input type="range" data-k="random.length" min="4" max="64" aria-label="Length slider">
+                </div>
+              </div>
+              <div class="group">
+                <label class="row"><span class="lbl">Uppercase<small>A–Z</small></span><span class="switch"><input type="checkbox" data-k="random.upper"><span class="track"></span></span></label>
+                <label class="row"><span class="lbl">Lowercase<small>a–z</small></span><span class="switch"><input type="checkbox" data-k="random.lower"><span class="track"></span></span></label>
+                <label class="row"><span class="lbl">Numbers<small>0–9</small></span><span class="switch"><input type="checkbox" data-k="random.numbers"><span class="track"></span></span></label>
+                <label class="row"><span class="lbl">Symbols<small>!@#$%</small></span><span class="switch"><input type="checkbox" data-k="random.symbols"><span class="track"></span></span></label>
+              </div>
+              <div class="group">
+                <button class="row nav" id="btnAdv" aria-haspopup="dialog"><span class="lbl">Advanced<small>Minimums, look-alikes, custom symbols</small></span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+              </div>
+            </div>
+
+            <!-- Passphrase -->
+            <div class="panel" data-panel="pass" hidden>
+              <div class="group">
+                <div class="row stack">
+                  <div class="row-line"><span class="lbl">Words</span><input class="num" type="number" inputmode="numeric" data-k="pass.words" min="2" max="20" aria-label="Number of words"></div>
+                  <input type="range" data-k="pass.words" min="3" max="12" aria-label="Words slider">
+                </div>
+              </div>
+              <div class="group">
+                <div class="row stack">
+                  <div class="row-line"><span class="lbl">Separator</span></div>
+                  <div class="seg small" data-choice data-k="pass.separator" style="--n:6" role="radiogroup" aria-label="Separator">
+                    <span class="thumb"></span>
+                    <button role="radio" data-v="-" aria-label="Hyphen">-</button>
+                    <button role="radio" data-v="." aria-label="Period">.</button>
+                    <button role="radio" data-v="_" aria-label="Underscore">_</button>
+                    <button role="radio" data-v=" " aria-label="Space">Space</button>
+                    <button role="radio" data-v="" aria-label="None">None</button>
+                    <button role="radio" data-v="__random" aria-label="Random">Random</button>
+                  </div>
+                </div>
+                <label class="row"><span class="lbl">Capitalize words</span><span class="switch"><input type="checkbox" data-k="pass.capitalize"><span class="track"></span></span></label>
+                <label class="row"><span class="lbl">Add a number</span><span class="switch"><input type="checkbox" data-k="pass.number"><span class="track"></span></span></label>
+              </div>
+              <div class="group">
+                <div class="row stack">
+                  <div class="row-line"><span class="lbl">Word list</span></div>
+                  <div class="seg small" data-choice data-k="pass.wordlist" style="--n:2" role="radiogroup" aria-label="Word list">
+                    <span class="thumb"></span>
+                    <button role="radio" data-v="long">Full · <span id="wlLong"></span></button>
+                    <button role="radio" data-v="compact">Short words · <span id="wlCompact"></span></button>
+                  </div>
+                </div>
+              </div>
+              <p class="footnote" id="phraseNote"></p>
+            </div>
+
+            <!-- Easy to say -->
+            <div class="panel" data-panel="easy" hidden>
+              <div class="group">
+                <div class="row stack">
+                  <div class="row-line"><span class="lbl">Length</span><input class="num" type="number" inputmode="numeric" data-k="easy.length" min="4" max="128" aria-label="Length"></div>
+                  <input type="range" data-k="easy.length" min="6" max="40" aria-label="Length slider">
+                </div>
+              </div>
+              <div class="group">
+                <label class="row"><span class="lbl">Mix in uppercase</span><span class="switch"><input type="checkbox" data-k="easy.upper"><span class="track"></span></span></label>
+                <label class="row"><span class="lbl">Include numbers</span><span class="switch"><input type="checkbox" data-k="easy.numbers"><span class="track"></span></span></label>
+                <label class="row"><span class="lbl">Include symbols</span><span class="switch"><input type="checkbox" data-k="easy.symbols"><span class="track"></span></span></label>
+              </div>
+              <p class="footnote">Alternates consonants and vowels so it is easy to read aloud and to type on a phone.</p>
+            </div>
+
+            <!-- PIN -->
+            <div class="panel" data-panel="pin" hidden>
+              <div class="group">
+                <div class="row stack">
+                  <div class="row-line"><span class="lbl">Digits</span><input class="num" type="number" inputmode="numeric" data-k="pin.length" min="3" max="32" aria-label="Digits"></div>
+                  <input type="range" data-k="pin.length" min="4" max="12" aria-label="Digits slider">
+                </div>
+              </div>
+              <p class="footnote">PINs are short, so use them only where wrong guesses are limited, such as phones and bank cards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHECK ============ -->
+    <section class="view" id="v-check" data-view="check" aria-label="Check" hidden>
+      <div class="scroll">
+        <div class="cols">
+          <div class="col">
+            <h1 class="large">Check</h1>
+            <div class="field-card">
+              <input id="chkInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type or paste a password" aria-label="Password to check">
+              <button class="icon-btn" id="chkEye" aria-label="Show password" aria-pressed="false"><svg class="ic"><use id="chkEyeUse" href="#i-eye"/></svg></button>
+            </div>
+            <button class="text-btn" id="chkUseGen">Check the generated password</button>
+            <div id="chkResultL" hidden>
+              <div class="hero compact" id="chkHero" data-level="0">
+                <div class="hero-head">
+                  <span class="eyebrow" id="chkLen">0 characters</span>
+                  <span class="pill"><i></i><span id="chkStrength">Very weak</span></span>
+                </div>
+                <div class="bignum"><span id="chkBits">0</span><small>bits of entropy</small></div>
+                <div class="meter"><div id="chkBar"></div></div>
+              </div>
+              <h2 class="gh">Time to crack</h2>
+              <div class="group" id="chkScen"></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="empty" id="chkEmpty">
+              <svg class="ic xl"><use href="#i-shield"/></svg>
+              <b>Know before you trust it</b>
+              <span>See how strong a password really is. Strength is estimated from patterns, dictionary words and lists of common passwords, not just length. Everything is analyzed on this device.</span>
+            </div>
+            <div id="chkResultR" hidden>
+              <h2 class="gh">What we found</h2>
+              <div class="group" id="chkList"></div>
+              <p class="callout" id="chkNotes" hidden></p>
+              <h2 class="gh">Data breaches</h2>
+              <div class="group">
+                <div class="row stack">
+                  <button class="btn tinted wide" id="btnBreach"><svg class="ic"><use href="#i-shield"/></svg><span>Check if it has been exposed</span></button>
+                  <div class="breach" id="breachResult" hidden></div>
+                </div>
+              </div>
+              <p class="footnote">Uses the Have I Been Pwned range service. Only the first 5 characters of a one-way hash are sent.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section class="view" id="v-history" data-view="history" aria-label="History" hidden>
+      <div class="scroll">
+        <div class="title-row"><h1 class="large">History</h1><button class="text-btn danger" id="btnHistClear" hidden>Clear all</button></div>
+        <label class="search"><svg class="ic sm"><use href="#i-search"/></svg><input id="histSearch" type="search" placeholder="Search by site or password" autocomplete="off" spellcheck="false" aria-label="Search history"></label>
+        <div class="hgrid" id="histList" hidden></div>
+        <div class="empty" id="histEmpty">
+          <svg class="ic xl"><use href="#i-clock"/></svg>
+          <b id="histEmptyTitle">Nothing here yet</b>
+          <span id="histEmptyText">Passwords you copy or fill show up here, labeled with the site you used them on.</span>
+        </div>
+        <p class="footnote">Kept in memory only. Everything is erased when you close the browser.</p>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="view" id="v-settings" data-view="settings" aria-label="Settings" hidden>
+      <div class="scroll">
+        <h1 class="large">Settings</h1>
+        <div class="cols">
+          <div class="col">
+            <h2 class="gh">Appearance</h2>
+            <div class="group">
+              <div class="row stack">
+                <div class="row-line"><span class="lbl">Theme</span></div>
+                <div class="seg small" data-choice data-k="theme" style="--n:3" role="radiogroup" aria-label="Theme">
+                  <span class="thumb"></span>
+                  <button role="radio" data-v="auto">Automatic</button>
+                  <button role="radio" data-v="light">Light</button>
+                  <button role="radio" data-v="dark">Dark</button>
+                </div>
+              </div>
+              <div class="row stack">
+                <div class="row-line"><span class="lbl">Accent color</span></div>
+                <div class="swatches" data-choice data-k="accent" role="radiogroup" aria-label="Accent color">
+                  <button role="radio" class="swatch" data-v="blue" style="--c:#0a84ff" aria-label="Blue"></button>
+                  <button role="radio" class="swatch" data-v="indigo" style="--c:#5e5ce6" aria-label="Indigo"></button>
+                  <button role="radio" class="swatch" data-v="purple" style="--c:#bf5af2" aria-label="Purple"></button>
+                  <button role="radio" class="swatch" data-v="pink" style="--c:#ff375f" aria-label="Pink"></button>
+                  <button role="radio" class="swatch" data-v="orange" style="--c:#ff9f0a" aria-label="Orange"></button>
+                  <button role="radio" class="swatch" data-v="green" style="--c:#30d158" aria-label="Green"></button>
+                  <button role="radio" class="swatch" data-v="graphite" style="--c:#8e8e93" aria-label="Graphite"></button>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="gh">Privacy</h2>
+            <div class="group">
+              <label class="row"><span class="lbl">Hide passwords<small>Blur them until you tap</small></span><span class="switch"><input type="checkbox" data-k="mask"><span class="track"></span></span></label>
+              <label class="row"><span class="lbl">Remember recent<small>In memory until the browser closes</small></span><span class="switch"><input type="checkbox" data-k="history"><span class="track"></span></span></label>
+              <label class="row"><span class="lbl">Clear clipboard after</span>
+                <select class="sel" data-k="clipClear" data-num="1" aria-label="Clear clipboard after">
+                  <option value="0">Never</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option>
+                </select>
+              </label>
+            </div>
+            <p class="footnote">Clearing only happens if the clipboard still holds the password you copied. It asks for one extra permission the first time.</p>
+            <p class="footnote center">Hashbrowns 2.0 · Passwords never leave your device. Passphrases use the EFF long word list (CC BY 3.0).</p>
+          </div>
+
+          <div class="col">
+            <h2 class="gh">Behavior</h2>
+            <div class="group">
+              <label class="row"><span class="lbl">Copy automatically<small>When the popup opens or you tap New</small></span><span class="switch"><input type="checkbox" data-k="autoCopy"><span class="track"></span></span></label>
+              <label class="row"><span class="lbl">Color-code characters<small>Letters, numbers and symbols</small></span><span class="switch"><input type="checkbox" data-k="colorize"><span class="track"></span></span></label>
+            </div>
+
+            <h2 class="gh">My presets</h2>
+            <div class="group" id="presetList"></div>
+
+            <h2 class="gh">Keyboard shortcuts</h2>
+            <div class="group">
+              <div class="row"><span class="lbl">Open Hashbrowns</span><span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>G</kbd></span></div>
+              <div class="row"><span class="lbl">Fill the focused field</span><span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>P</kbd></span></div>
+              <div class="row"><span class="lbl">New · Copy · Type</span><span class="keys"><kbd>R</kbd><kbd>C</kbd><kbd>1–4</kbd></span></div>
+            </div>
+
+            <div class="group">
+              <button class="row nav danger" id="btnReset"><span class="lbl">Reset all settings</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+  <div class="sheet" id="sheetAdv" role="dialog" aria-modal="true" aria-labelledby="advTitle" hidden>
+    <div class="grabber"></div>
+    <div class="sheet-head"><h3 id="advTitle">Advanced options</h3><button class="text-btn strong" data-close>Done</button></div>
+    <div class="group">
+      <div class="row"><span class="lbl">Minimum numbers</span><div class="stepper" data-step="random.minNumbers" data-min="0" data-max="20"><button data-d="-1" aria-label="Decrease">−</button><span class="sv"></span><button data-d="1" aria-label="Increase">+</button></div></div>
+      <div class="row"><span class="lbl">Minimum symbols</span><div class="stepper" data-step="random.minSymbols" data-min="0" data-max="20"><button data-d="-1" aria-label="Decrease">−</button><span class="sv"></span><button data-d="1" aria-label="Increase">+</button></div></div>
+      <label class="row"><span class="lbl">Avoid look-alikes<small>i l 1 L o 0 O |</small></span><span class="switch"><input type="checkbox" data-k="random.excludeSimilar"><span class="track"></span></span></label>
+      <label class="row"><span class="lbl">Avoid ambiguous symbols<small>{ } [ ] ( ) / \ ' " ` ~ , ; : . &lt; &gt;</small></span><span class="switch"><input type="checkbox" data-k="random.excludeAmbiguous"><span class="track"></span></span></label>
+      <label class="row"><span class="lbl">No repeated characters</span><span class="switch"><input type="checkbox" data-k="random.noDuplicates"><span class="track"></span></span></label>
+      <label class="row"><span class="lbl">Start with a letter</span><span class="switch"><input type="checkbox" data-k="random.startWithLetter"><span class="track"></span></span></label>
+      <label class="row"><span class="lbl">Custom symbols</span><input class="txt" type="text" data-k="random.customSymbols" placeholder="Default set" maxlength="40" spellcheck="false" autocomplete="off" aria-label="Custom symbols"></label>
+      <label class="row"><span class="lbl">Never use</span><input class="txt" type="text" data-k="random.customExclude" placeholder="None" maxlength="40" spellcheck="false" autocomplete="off" aria-label="Characters to never use"></label>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheetSpell" role="dialog" aria-modal="true" aria-labelledby="spellTitle" hidden>
+    <div class="grabber"></div>
+    <div class="sheet-head"><h3 id="spellTitle">Spell it out</h3><button class="text-btn strong" data-close>Done</button></div>
+    <p class="sheet-sub">Read it to someone over the phone using the phonetic alphabet.</p>
+    <div class="spell-grid" id="spellGrid"></div>
+    <button class="btn tinted wide" id="btnCopySpell"><svg class="ic"><use href="#i-copy"/></svg><span>Copy as words</span></button>
+  </div>
+
+  <div class="sheet" id="sheetPreset" role="dialog" aria-modal="true" aria-labelledby="presetTitle" hidden>
+    <div class="grabber"></div>
+    <div class="sheet-head"><h3 id="presetTitle">Save preset</h3><button class="text-btn strong" data-close>Cancel</button></div>
+    <p class="sheet-sub" id="presetSummary"></p>
+    <div class="field-card"><input id="presetName" type="text" maxlength="14" placeholder="Name, for example Work email" autocomplete="off" spellcheck="false" aria-label="Preset name"></div>
+    <button class="btn primary wide" id="btnSavePreset"><span>Save preset</span></button>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"><svg class="ic"><use id="toastIcon" href="#i-check"/></svg><span id="toastText"></span></div>
+</div>
+
+<script src="wordlists.js"></script>
+<script src="commonpw.js"></script>
+<script src="generator.js"></script>
+<script src="analyzer.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
